@@ -91,7 +91,7 @@ function ShoppingMenu({ isOpen, setIsOpen }) {
   useEffect(() => {
     if (isError) {
       toast.error(
-        error?.response?.data?.message || "مشکلی در بارگذاری وجود دارد"
+        error?.response?.data?.message || "مشکلی در بارگذاری وجود دارد",
       );
     }
   }, [isError, error]);
@@ -108,17 +108,17 @@ function ShoppingMenu({ isOpen, setIsOpen }) {
       return;
     }
 
-    const enrolledCourseIds =
-      user?.enrolledCourses
-        ?.filter((course) => course?.paymentStatus === "paid")
-        .map((enrolledCourse) => enrolledCourse?.course?._id) || [];
+    // const enrolledCourseIds =
+    //   user?.enrolledCourses
+    //     ?.filter((course) => course?.paymentStatus === "paid")
+    //     .map((enrolledCourse) => enrolledCourse?.course?._id) || [];
 
-    if (enrolledCourseIds.includes(cardItems[0]?._id)) {
-      toast.error("شما در حال حاضر این دوره را خریداری کرده‌اید.");
-      clearCard();
-      setIsOpen(false);
-      return;
-    }
+    // if (enrolledCourseIds.includes(cardItems[0]?._id)) {
+    //   toast.error("شما در حال حاضر این دوره را خریداری کرده‌اید.");
+    //   clearCard();
+    //   setIsOpen(false);
+    //   return;
+    // }
 
     setIsTermsModalOpen(true);
     setIsOpen(false);
@@ -153,7 +153,7 @@ function ShoppingMenu({ isOpen, setIsOpen }) {
       }
     } catch (error) {
       toast.error(
-        error?.response?.data?.message || "مشکلی در لینک پرداخت وجود دارد"
+        error?.response?.data?.message || "مشکلی در لینک پرداخت وجود دارد",
       );
     }
   };

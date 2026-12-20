@@ -134,15 +134,15 @@ function CoursePageLayout() {
       return;
     }
 
-    const enrolledCourseIds =
-      user?.enrolledCourses
-        ?.filter((course) => course?.paymentStatus === "paid")
-        .map((enrolledCourse) => enrolledCourse?.course?._id) || [];
+    // const enrolledCourseIds =
+    //   user?.enrolledCourses
+    //     ?.filter((course) => course?.paymentStatus === "paid")
+    //     .map((enrolledCourse) => enrolledCourse?.course?._id) || [];
 
-    if (enrolledCourseIds.includes(id)) {
-      toast.error("شما در حال حاضر این دوره را خریداری کرده‌اید.");
-      return;
-    }
+    // if (enrolledCourseIds.includes(id)) {
+    //   toast.error("شما در حال حاضر این دوره را خریداری کرده‌اید.");
+    //   return;
+    // }
 
     setIsTermsModalOpen(true);
   };
@@ -173,7 +173,7 @@ function CoursePageLayout() {
       }
     } catch (error) {
       toast.error(
-        error?.response?.data?.message || "مشکلی در لینک پرداخت وجود دارد"
+        error?.response?.data?.message || "مشکلی در لینک پرداخت وجود دارد",
       );
     }
   };
@@ -211,7 +211,7 @@ function CoursePageLayout() {
   if (isLoading || userIsLoading) return <Loading />;
   if (isError || userIsError) {
     toast.error(
-      (error || userError)?.response?.data?.message || "خطا در بارگذاری"
+      (error || userError)?.response?.data?.message || "خطا در بارگذاری",
     );
     return <NotFound />;
   }
@@ -258,8 +258,8 @@ function CoursePageLayout() {
                     {course?.ageGroup === "child"
                       ? "کودکان"
                       : course?.ageGroup === "adult"
-                      ? "بزرگسالان"
-                      : "همه سنین"}
+                        ? "بزرگسالان"
+                        : "همه سنین"}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-y-3">
