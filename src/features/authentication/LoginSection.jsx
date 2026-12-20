@@ -165,8 +165,8 @@ function LoginSection({
             renderSeparator={<span></span>}
             renderInput={(props) => (
               <input
-                inputMode="numeric"
-                type="text"
+                inputMode="tel"
+                type="tel"
                 pattern="[0-9]*"
                 {...props}
                 autoComplete="one-time-code"
