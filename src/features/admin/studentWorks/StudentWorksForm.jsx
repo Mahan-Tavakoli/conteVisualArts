@@ -69,7 +69,7 @@ const schema = Yup.object().shape({
     }),
 });
 
-function StudentWorksForm({ courses, students, onClose, artWorkToEdit = {} }) {
+function StudentWorksForm({ courses, onClose, artWorkToEdit = {} }) {
   const [preview, setPreview] = useState(null);
   const { createArtWork, isCreatingArtWork } = useCreateStudentWorks();
   const { editArtWork, isEditingStudentWorks } = useEditStudentWorks();
@@ -131,9 +131,9 @@ function StudentWorksForm({ courses, students, onClose, artWorkToEdit = {} }) {
           onError: (error) =>
             toast.error(
               error?.response?.data?.message ||
-                `ویرایش ${data?.title} موفقیت آمیز نبود`
+                `ویرایش ${data?.title} موفقیت آمیز نبود`,
             ),
-        }
+        },
       );
     } else {
       await createArtWork(formData, {
@@ -145,7 +145,7 @@ function StudentWorksForm({ courses, students, onClose, artWorkToEdit = {} }) {
         onError: (error) =>
           toast.error(
             error?.response?.data?.message ||
-              `ایجاد ${data?.title} موفقیت آمیز نبود`
+              `ایجاد ${data?.title} موفقیت آمیز نبود`,
           ),
       });
     }
