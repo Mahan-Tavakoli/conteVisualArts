@@ -163,6 +163,7 @@ function LoginSection({
             onChange={setOtp}
             numInputs={6}
             renderSeparator={<span></span>}
+            inputType="tel"
             renderInput={(props) => (
               <input
                 {...props}
